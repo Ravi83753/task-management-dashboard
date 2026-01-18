@@ -70,7 +70,11 @@ export function TopNavbar({ darkMode, setDarkMode, onMenuClick }: TopNavbarProps
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Billing</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Log out</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => {
+              localStorage.removeItem("token")
+              localStorage.removeItem("user")
+              window.location.href = "/login"
+            }}>Log out</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

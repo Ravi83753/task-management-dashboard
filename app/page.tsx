@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { Sidebar } from "@/components/sidebar"
 import { TopNavbar } from "@/components/top-navbar"
 import { KpiCards } from "@/components/kpi-cards"
@@ -19,13 +20,22 @@ export default function TaskDashboard() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [userRole, setUserRole] = useState<"student" | "developer" | "project-manager">("project-manager")
 
+  const router = useRouter() // Requires next/navigation import
+
   useEffect(() => {
+    // Check authentication
+    const token = localStorage.getItem("token")
+    if (!token) {
+      router.push("/login")
+    }
+
+    // Dark mode logic
     if (darkMode) {
       document.documentElement.classList.add("dark")
     } else {
       document.documentElement.classList.remove("dark")
     }
-  }, [darkMode])
+  }, [darkMode, router])
 
   // Function to handle "View all" click from Recent Tasks
   const navigateToTasks = () => {
