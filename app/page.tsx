@@ -26,7 +26,12 @@ export default function TaskDashboard() {
     // Check authentication
     const token = localStorage.getItem("token")
     if (!token) {
-      router.push("/login")
+      router.push("/register") // User requested "signup page first"
+    } else {
+      // Optional: Verify token existence/validity via API? 
+      // For now, if "Failed to fetch" occurs during usage, we might want to handle it there.
+      // But if the user is stuck on dashboard with a fake token, we rely on them clicking logout 
+      // or this check redirecting if we added a validation call. 
     }
 
     // Dark mode logic
